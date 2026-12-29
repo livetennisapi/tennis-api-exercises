@@ -34,8 +34,10 @@ test('usage and plan gating', { skip }, async (t) => {
   const usage = await quota.fetchUsage(KEY);
   const left = quota.requestsLeftToday(usage);
   assert.ok(left === null || left >= 0);
-  if (usage.tier !== 'free') {
-    t.skip('this key is above FREE, so the paid endpoint will not answer 403');
+  // The rankings listing needs ULTRA. A Pro subscription kept from 30 December
+  // 2026 still reads it, so only FREE and BASIC keys are sure to get a 403.
+  if (usage.tier !== 'free' && usage.tier !== 'basic') {
+    t.skip('this key is above BASIC, so the paid endpoint may not answer 403');
     return;
   }
   await assert.rejects(errors.requestJson('/rankings?system=atp', KEY), (error) => {

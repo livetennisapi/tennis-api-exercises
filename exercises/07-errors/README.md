@@ -51,7 +51,7 @@ Refused requests do not spend your daily allowance, so running this exercise for
 
 - Parse the body inside a `try`. A 502 from a proxy may be HTML.
 - Keep the `error` code in the exception. A program can branch on `upgrade_required`, while a person reads the message.
-- The 403 call uses `/rankings?system=atp`, which needs the PRO plan. With a paid plan the demo prints "no error" for that line, and that is correct.
+- The 403 call uses `/rankings?system=atp`, which needs the ULTRA plan. With an ULTRA key, the demo prints "no error" for that line, and that is correct.
 
 ## Check your work
 
