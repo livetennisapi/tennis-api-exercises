@@ -53,8 +53,10 @@ def test_usage_and_plan_gating():
     usage = quota.fetch_usage(KEY)
     left = quota.requests_left_today(usage)
     assert left is None or left >= 0
-    if usage.get("tier") != "free":
-        pytest.skip("this key is above FREE, so the paid endpoint will not answer 403")
+    # The rankings listing needs ULTRA. A Pro subscription kept from 30 December
+    # 2026 still reads it, so only FREE and BASIC keys are sure to get a 403.
+    if usage.get("tier") not in ("free", "basic"):
+        pytest.skip("this key is above BASIC, so the paid endpoint may not answer 403")
     with pytest.raises(errors.ApiError) as error:
         errors.request_json("/rankings?system=atp", KEY)
     assert error.value.status == 403
